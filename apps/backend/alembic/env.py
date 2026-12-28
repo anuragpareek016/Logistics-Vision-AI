@@ -1,14 +1,13 @@
 import asyncio
 from logging.config import fileConfig
 
-from sqlalchemy.engine import Connection
-from sqlalchemy.ext.asyncio import create_async_engine
-from sqlalchemy.pool import NullPool
-
 from alembic import context
 from app.core.config import settings
 from app.db.database import Base
 from app.models import user  # noqa: F401 - register metadata for autogeneration
+from sqlalchemy.engine import Connection
+from sqlalchemy.ext.asyncio import create_async_engine
+from sqlalchemy.pool import NullPool
 
 config = context.config
 if config.config_file_name is not None:
