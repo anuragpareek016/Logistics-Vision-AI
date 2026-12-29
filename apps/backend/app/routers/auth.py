@@ -2,7 +2,7 @@
 # ruff: noqa: B008
 
 import asyncio
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from time import monotonic
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -94,10 +94,10 @@ async def login_for_access_token(
             detail="Incorrect employee ID or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     locked_until = user.locked_until
     if locked_until and locked_until.tzinfo is None:
-        locked_until = locked_until.replace(tzinfo=timezone.utc)
+        locked_until = locked_until.replace(tzinfo=UTC)
     if locked_until and locked_until > now:
         raise HTTPException(status_code=429, detail="Account temporarily locked")
     password_matches = await asyncio.to_thread(

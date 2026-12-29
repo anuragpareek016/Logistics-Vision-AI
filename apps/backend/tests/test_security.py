@@ -1,5 +1,5 @@
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
@@ -148,7 +148,7 @@ async def test_login_returns_profile_without_redundant_success_commit(monkeypatc
         is_active=True,
         failed_login_attempts=0,
         locked_until=None,
-        created_at=datetime.now(timezone.utc),
+        created_at=datetime.now(UTC),
     )
     scalar_result = Mock()
     scalar_result.first.return_value = user
